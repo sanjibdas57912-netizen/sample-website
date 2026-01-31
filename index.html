@@ -2,164 +2,269 @@
 <html lang="en">
 <head>
   <title>Axiom Web Studio</title>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
+    * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: 'Poppins', sans-serif;
-      color: white;
+      font-family: 'Inter', sans-serif;
+      background: #020617;
+      color: #e5e7eb;
+      line-height: 1.6;
     }
 
-    .page {
-      display: none;
-      min-height: 100vh;
-      padding: 30px;
-      text-align: center;
-    }
-    .active {
-      display: block;
+    h1, h2, h3 {
+      font-weight: 700;
+      letter-spacing: -0.02em;
     }
 
-    /* Colors for each main category */
-    #home { background: linear-gradient(135deg, #0f172a, #020617); }
-    #business { background: linear-gradient(135deg, #064e3b, #022c22); }
-    #portfolio { background: linear-gradient(135deg, #1e3a8a, #020617); }
-    #gaming { background: linear-gradient(135deg, #450a0a, #020617); }
+    p {
+      max-width: 900px;
+      opacity: 0.9;
+    }
 
-    /* Colors for individual samples */
-    .sample-business { background: linear-gradient(135deg, #0f5132, #064e3b); }
-    .sample-portfolio { background: linear-gradient(135deg, #1e40af, #1e3a8a); }
-    .sample-gaming { background: linear-gradient(135deg, #7f1d1d, #450a0a); }
+    a {
+      color: #38bdf8;
+      text-decoration: none;
+    }
 
-    header { padding: 40px 20px; }
-    .box, .item, .sample-box {
-      background: rgba(255,255,255,0.08);
-      padding: 20px;
-      margin: 15px auto;
-      max-width: 320px;
-      border-radius: 14px;
-      font-weight: 600;
+    /* Layout */
+    .page { display: none; }
+    .active { display: block; }
+
+    .container {
+      max-width: 1400px;
+      margin: auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 120px 0;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 95vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(120deg, #0f172a, #020617);
+    }
+
+    .hero h1 {
+      font-size: clamp(44px, 6vw, 72px);
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 20px;
+    }
+
+    /* Navigation blocks */
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 70px;
+    }
+
+    .nav-card {
+      padding: 50px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.06);
+      transition: 0.3s;
       cursor: pointer;
     }
-    .box:hover, .item:hover, .sample-box:hover { background: rgba(255,255,255,0.15); }
+
+    .nav-card:hover {
+      background: rgba(255,255,255,0.12);
+      transform: translateY(-6px);
+    }
+
+    /* Full color wallpaper sections */
+    .wallpaper {
+      padding: 140px 0;
+    }
+
+    .green { background: linear-gradient(120deg, #064e3b, #022c22); }
+    .blue  { background: linear-gradient(120deg, #1e3a8a, #020617); }
+    .red   { background: linear-gradient(120deg, #450a0a, #020617); }
+
+    /* Grids */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 40px;
+      margin-top: 60px;
+    }
+
+    .box {
+      padding: 40px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 16px;
+    }
+
+    /* Contact */
+    .contact {
+      text-align: center;
+      background: linear-gradient(120deg, #020617, #020617);
+    }
+
+    .contact h2 {
+      margin-bottom: 20px;
+    }
 
     .back {
-      margin-top: 30px;
+      margin-top: 80px;
       display: inline-block;
-      color: #38bdf8;
-      cursor: pointer;
       font-weight: 600;
+      cursor: pointer;
     }
-    footer { margin-top: 40px; font-size: 14px; opacity: 0.8; }
+
+    footer {
+      text-align: center;
+      padding: 50px;
+      font-size: 14px;
+      opacity: 0.6;
+    }
+
+    @media (min-width: 1024px) {
+      body { font-size: 18px; }
+    }
   </style>
 </head>
+
 <body>
 
 <!-- HOME -->
 <div id="home" class="page active">
-  <header>
-    <h1>Axiom Web Studio</h1>
-    <p>Clean • Modern • Mobile-Friendly Websites</p>
-  </header>
+  <section class="hero">
+    <div class="container">
+      <h1>Professional websites for modern businesses</h1>
+      <p>
+        Axiom Web Studio designs structured, fast and reliable websites for
+        businesses, professionals and online communities.  
+        Best experienced on desktop.
+      </p>
 
-  <div class="box" onclick="openPage('business')">Business Websites</div>
-  <div class="box" onclick="openPage('portfolio')">Portfolio Websites</div>
-  <div class="box" onclick="openPage('gaming')">Gaming Websites</div>
+      <div class="nav-grid">
+        <div class="nav-card" onclick="openPage('business')">
+          Business Websites
+        </div>
+        <div class="nav-card" onclick="openPage('portfolio')">
+          Portfolio Websites
+        </div>
+        <div class="nav-card" onclick="openPage('gaming')">
+          Gaming & Community Websites
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>How I work</h2>
+      <div class="grid">
+        <div class="box">Requirement analysis & structure planning</div>
+        <div class="box">Desktop-first UI design</div>
+        <div class="box">Clean HTML & CSS development</div>
+        <div class="box">Responsive optimization</div>
+        <div class="box">Netlify deployment & handover</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact">
+    <div class="container">
+      <h2>Get in touch</h2>
+      <p>
+        Instagram is the fastest way to reach me.
+      </p>
+      <h3>
+        <a href="https://www.instagram.com/axiomwebstudio?igsh=MXc0YjVnYTVodmN2cw==" target="_blank">
+          instagram.com/axiomwebstudio
+        </a>
+      </h3>
+    </div>
+  </section>
 
   <footer>© 2026 Axiom Web Studio</footer>
 </div>
 
 <!-- BUSINESS -->
 <div id="business" class="page">
-  <h2>Business Websites</h2>
+  <section class="wallpaper green">
+    <div class="container">
+      <h2>Business Websites</h2>
+      <p>
+        Designed for service providers, local businesses and online brands
+        that need a professional online presence.
+      </p>
 
-  <div class="item" onclick="openPage('sample-salon')">💇 Salon / Service Website</div>
-  <div class="item" onclick="openPage('sample-shop')">🛒 Shop / Store Website</div>
-  <div class="item" onclick="openPage('sample-coaching')">📚 Coaching Centre Website</div>
+      <div class="grid">
+        <div class="box">Service-based company websites</div>
+        <div class="box">Coaching & consulting sites</div>
+        <div class="box">Small business landing pages</div>
+        <div class="box">Clear call-to-action layouts</div>
+      </div>
 
-  <div class="back" onclick="openPage('home')">← Back to Home</div>
-</div>
-
-<!-- BUSINESS SAMPLES -->
-<div id="sample-salon" class="page sample-business">
-  <h2>Salon Website Sample</h2>
-  <p>This is a demo of a Salon / Service website.</p>
-  <div class="sample-box">Header, Services, Booking Section, Contact Form</div>
-  <div class="back" onclick="openPage('business')">← Back to Business</div>
-</div>
-
-<div id="sample-shop" class="page sample-business">
-  <h2>Shop / Store Website Sample</h2>
-  <p>Sample of an online shop website.</p>
-  <div class="sample-box">Product Listing, Cart, Checkout, Contact</div>
-  <div class="back" onclick="openPage('business')">← Back to Business</div>
-</div>
-
-<div id="sample-coaching" class="page sample-business">
-  <h2>Coaching Centre Website Sample</h2>
-  <p>Demo of a Coaching Centre website.</p>
-  <div class="sample-box">Course List, Timetable, Contact, Registration Form</div>
-  <div class="back" onclick="openPage('business')">← Back to Business</div>
+      <div class="back" onclick="openPage('home')">Back to home</div>
+    </div>
+  </section>
 </div>
 
 <!-- PORTFOLIO -->
 <div id="portfolio" class="page">
-  <h2>Portfolio Websites</h2>
+  <section class="wallpaper blue">
+    <div class="container">
+      <h2>Portfolio Websites</h2>
+      <p>
+        Clean, minimal portfolio websites for developers, designers and
+        freelancers.
+      </p>
 
-  <div class="item" onclick="openPage('sample-dev')">👨‍💻 Developer Portfolio</div>
-  <div class="item" onclick="openPage('sample-designer')">🎨 Designer Portfolio</div>
+      <div class="grid">
+        <div class="box">Project showcase layouts</div>
+        <div class="box">Skill & experience sections</div>
+        <div class="box">Personal branding focus</div>
+        <div class="box">Simple contact integration</div>
+      </div>
 
-  <div class="back" onclick="openPage('home')">← Back to Home</div>
-</div>
-
-<!-- PORTFOLIO SAMPLES -->
-<div id="sample-dev" class="page sample-portfolio">
-  <h2>Developer Portfolio Sample</h2>
-  <p>Showcase your projects, skills, and experience.</p>
-  <div class="sample-box">Projects Section, Skills, About Me, Contact</div>
-  <div class="back" onclick="openPage('portfolio')">← Back to Portfolio</div>
-</div>
-
-<div id="sample-designer" class="page sample-portfolio">
-  <h2>Designer Portfolio Sample</h2>
-  <p>Showcase creative designs and artworks.</p>
-  <div class="sample-box">Gallery, About Me, Services, Contact</div>
-  <div class="back" onclick="openPage('portfolio')">← Back to Portfolio</div>
+      <div class="back" onclick="openPage('home')">Back to home</div>
+    </div>
+  </section>
 </div>
 
 <!-- GAMING -->
 <div id="gaming" class="page">
-  <h2>Gaming / Clan Websites</h2>
+  <section class="wallpaper red">
+    <div class="container">
+      <h2>Gaming & Community Websites</h2>
+      <p>
+        Structured websites for gaming servers, clans and online communities.
+      </p>
 
-  <div class="item" onclick="openPage('sample-minecraft')">🎮 Minecraft Server Website</div>
-  <div class="item" onclick="openPage('sample-clan')">⚔️ Clan / Team Website</div>
+      <div class="grid">
+        <div class="box">Server & community information</div>
+        <div class="box">Rules & announcements</div>
+        <div class="box">Donation & support sections</div>
+        <div class="box">Event & update pages</div>
+      </div>
 
-  <div class="back" onclick="openPage('home')">← Back to Home</div>
-</div>
-
-<!-- GAMING SAMPLES -->
-<div id="sample-minecraft" class="page sample-gaming">
-  <h2>Minecraft Server Sample</h2>
-  <p>Sample server website with rules, donation, and info pages.</p>
-  <div class="sample-box">Server Info, Donation Page, Rules, Gallery</div>
-  <div class="back" onclick="openPage('gaming')">← Back to Gaming</div>
-</div>
-
-<div id="sample-clan" class="page sample-gaming">
-  <h2>Clan / Team Website Sample</h2>
-  <p>Demo for a gaming clan or team website.</p>
-  <div class="sample-box">Team Members, Events, Rules, Contact</div>
-  <div class="back" onclick="openPage('gaming')">← Back to Gaming</div>
+      <div class="back" onclick="openPage('home')">Back to home</div>
+    </div>
+  </section>
 </div>
 
 <script>
-  function openPage(pageId) {
+  function openPage(id) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.getElementById(pageId).classList.add('active');
+    document.getElementById(id).classList.add('active');
     window.scrollTo(0, 0);
   }
 </script>
